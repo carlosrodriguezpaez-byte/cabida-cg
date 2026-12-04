@@ -108,6 +108,10 @@ main{display:flex;flex-direction:column;gap:20px;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
 .card h3{font-size:16px;font-weight:700;margin-bottom:8px}
 .tw{overflow-x:auto}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+#boceto svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto 10px}
+#prog{margin-bottom:10px;font-size:14px}
+#mapa iframe{display:block;width:100%;height:320px;border:0;border-radius:4px;margin-bottom:8px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.wrapc{white-space:normal;min-width:180px}
@@ -124,6 +128,10 @@ a{color:var(--accent)}
 </style>
   <div class="head"><h2 id="rt">Nuevo estudio</h2><span class="tag" id="rtag">Sin calcular</span></div>
   <div class="tiles" id="tiles"></div>
+  <div class="duo">
+    <div class="card" id="bocetoCard" hidden><h3>Boceto de lo que se podría construir</h3><div id="boceto"></div><ul id="prog"></ul><p class="note">Volumen máximo según la norma y un programa estimado. No es un diseño arquitectónico.</p></div>
+    <div class="card" id="mapaCard" hidden><h3>Ubicación</h3><div id="mapa"></div><p class="note"><a id="mapaLink" target="_blank" rel="noopener">Abrir en Google Maps</a>. El punto lo ubica Google Maps con la dirección escrita: confirme que sea su lote.</p></div>
+  </div>
   <div class="two">
     <div class="card"><h3>Huella en el lote</h3><div id="plan"></div><p class="note" id="planNote"></p></div>
     <div class="card"><h3>Escenarios por número de pisos</h3><div class="tw" id="esc"></div></div>
@@ -135,5 +143,6 @@ a{color:var(--accent)}
 </div>
 
 <script src="app.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>
