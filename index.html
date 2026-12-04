@@ -55,22 +55,22 @@ legend{font:600 13px var(--body);color:var(--accent);padding:0 6px}
 </style>
 <form id="f" autocomplete="off">
   <h2>1. El lote</h2>
-  <label>Dirección<input id="dir" value="Calle 44 No 35-05, barrio El Triunfo"></label>
-  <label>Ciudad<input id="ciu" value="Villavicencio"></label>
+  <label>Dirección<input id="dir" placeholder="Ej.: Carrera 10 No 20-30"></label>
+  <label>Ciudad<input id="ciu" placeholder="Ej.: Bogotá"></label>
   <label>Qué quiere hacer<select id="uso">
-    <option value="comercio" selected>Comercio o mixto (locales + vivienda)</option>
+    <option value="comercio">Comercio o mixto (locales + vivienda)</option>
     <option value="vivienda_multifamiliar">Vivienda multifamiliar</option>
     <option value="vivienda_bifamiliar">Vivienda de una o dos unidades</option>
     <option value="equipamiento">Equipamiento, hotel o servicios</option>
   </select></label>
   <div class="row">
-    <label>Área m²<input id="area" inputmode="decimal" value="148.07"></label>
-    <label>Frente m<input id="frente" inputmode="decimal" value="11.25"></label>
-    <label>Fondo m<input id="fondo" inputmode="decimal" value="13.16"></label>
+    <label>Área m²<input id="area" inputmode="decimal" placeholder="0"></label>
+    <label>Frente m<input id="frente" inputmode="decimal" placeholder="0"></label>
+    <label>Fondo m<input id="fondo" inputmode="decimal" placeholder="0"></label>
   </div>
-  <label class="chk"><input type="checkbox" id="esq" checked>Lote esquinero</label>
+  <label class="chk"><input type="checkbox" id="esq">Lote esquinero</label>
   <label id="modL">Zona o tratamiento del predio<select id="mod"></select></label>
-  <label id="anteL">Antejardín según plano de loteo, en m (vacío = el de la tabla)<input id="ante" inputmode="decimal" value="0"></label>
+  <label id="anteL">Antejardín según plano de loteo, en m (vacío = el de la tabla)<input id="ante" inputmode="decimal"></label>
   <fieldset id="man" hidden>
     <legend>Norma del predio</legend>
     <div class="row">
@@ -121,7 +121,7 @@ ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .tag.src{background:var(--line);color:var(--ink)}
 a{color:var(--accent)}
 </style>
-  <div class="head"><h2 id="rt">Calle 44 No 35-05, Villavicencio</h2><span class="tag" id="rtag">Ejemplo precargado</span></div>
+  <div class="head"><h2 id="rt">Nuevo estudio</h2><span class="tag" id="rtag">Sin calcular</span></div>
   <div class="tiles" id="tiles"></div>
   <div class="two">
     <div class="card"><h3>Huella en el lote</h3><div id="plan"></div><p class="note" id="planNote"></p></div>
