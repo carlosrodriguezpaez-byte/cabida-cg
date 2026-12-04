@@ -76,7 +76,7 @@ function correr(L,uso,mods,anteFijo,manual){
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 let ultimo={texto:""};
 function filasNorma(){const c=ciudad();return $("mod").value==="manual"?[...notas,...c.matriz()]:c.matriz()}
-function pintarFicha(){const c=ciudad(),f=$("ficha");f.replaceChildren();const p=el("p",null,"note");p.append(el("b",(c.nombre?c.nombre+": ":"")+c.instrumento+". "),c.como);
+function pintarFicha(){const c=ciudad(),f=$("ficha");f.replaceChildren();if(!$("ciu").value.trim()){f.append(el("p","Escriba la ciudad para ver la norma disponible. Hay norma cargada para Villavicencio y Bogotá, y guías para Medellín, Cartagena, Cundinamarca y Florida.","note"));return}const p=el("p",null,"note");p.append(el("b",(c.nombre?c.nombre+": ":"")+c.instrumento+". "),c.como);
   if(c.url){p.append(" ");const l=el("a","Ver fuente");l.href=c.url;l.target="_blank";l.rel="noopener";p.append(l)}f.append(p)}
 function pintarCalculo(L,res){
   const tiles=$("tiles"),esc=$("esc");tiles.replaceChildren();esc.replaceChildren();
@@ -116,7 +116,7 @@ function pintarCalculo(L,res){
 // ---------- Flujo ----------
 let notas=[],ciuActual=null;
 function zonas(){const c=ciudad();if(c===ciuActual)return;ciuActual=c;const s=$("mod");s.replaceChildren();for(const[v,t]of c.zonas){const o=el("option",t);o.value=v;s.append(o)}notas=[];vista()}
-function vista(){const man=$("mod").value==="manual";$("man").hidden=!man;$("anteL").hidden=man;pintarFicha()}
+function vista(){const sin=!$("ciu").value.trim(),man=$("mod").value==="manual";$("modL").hidden=sin;$("man").hidden=sin||!man;$("anteL").hidden=sin||man;pintarFicha()}
 function leer(){return{area:num("area"),frente:num("frente"),fondo:num("fondo"),esq:$("esq").checked}}
 function leerManual(){const io=num("m_io"),ic=num("m_ic"),p=num("m_pisos");if(!io||!ic||!p)return null;
   return{io:Math.min(1,io),ic,pisos_max:Math.min(40,Math.max(1,Math.round(p))),antejardin:num("m_ante")||0,lateral:num("m_lat")||0,posterior_tipo:$("uso").value.startsWith("vivienda")?"patio":"aislamiento",posterior_lado:num("m_post")||0,voladizo:0}}
@@ -125,15 +125,15 @@ function vacio(msg){$("tiles").replaceChildren(el("p",msg,"note"));["esc","plan"
 function calcular(){
   zonas();vista();
   const L=leer(),uso=$("uso").value,m=$("mod").value;
-  if(!L.area||!L.frente||!L.fondo){vacio("Faltan el área, el frente o el fondo del lote para calcular los metros.");return null}
+  if(!$("ciu").value.trim()||!L.area||!L.frente||!L.fondo){vacio("Ingrese la ciudad y las medidas del lote, y pulse Calcular.");return null}
   let res;
   if(m==="manual"){const man=leerManual();if(!man){vacio("Falta la norma del predio. Ingrese índice de ocupación, índice de construcción y pisos máximos.");return null}res=correr(L,uso,["manual"],null,man)}
   else res=correr(L,uso,m?[m]:["consolidacion_manzana","consolidacion_plataforma"],num("ante"),null);
   pintarCalculo(L,res);return res;
 }
-function titulo(real){$("rt").textContent=$("dir").value+", "+$("ciu").value;if(real){const of=$("mod").value!=="manual";$("rtag").textContent=of?"Norma oficial cargada":"Norma ingresada: validar";$("rtag").className="tag"+(of?" ok":"")}}
-$("f").addEventListener("submit",e=>{e.preventDefault();titulo(true);calcular();$("status").textContent="Cálculo actualizado."});
-$("ciu").addEventListener("change",()=>{zonas()});
+function titulo(real){$("rt").textContent=[$("dir").value.trim(),$("ciu").value.trim()].filter(Boolean).join(", ")||"Nuevo estudio";if(!real){$("rtag").textContent="Sin calcular";$("rtag").className="tag"}else{const of=$("mod").value!=="manual";$("rtag").textContent=of?"Norma oficial cargada":"Norma ingresada: validar";$("rtag").className="tag"+(of?" ok":"")}}
+$("f").addEventListener("submit",e=>{e.preventDefault();const r=calcular();titulo(!!r);$("status").textContent=r?"Cálculo actualizado.":"Faltan datos para calcular."});
+$("ciu").addEventListener("change",()=>{zonas();vista()});
 $("mod").addEventListener("change",vista);
 $("copy").addEventListener("click",async()=>{
   const t=[$("rt").textContent,"",...(ultimo.calc||[]),"","Estudio informativo; no reemplaza el concepto de norma de la curaduría."].join("\n");
