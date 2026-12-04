@@ -12,15 +12,15 @@ function boceto(L,b,uso){
   poly([[x0,y1,0],[x1,y1,0],[x1,y2,0],[x0,y2,0]],"var(--mute)",.25);
   const com=uso==="comercio";
   for(let k=0;k<b.p;k++){const z0=k*H,z1=z0+H,c=com&&k===0?"var(--accent)":"var(--mute)";
-    poly([[x0,y2,z0],[x1,y2,z0],[x1,y2,z1],[x0,y2,z1]],c,com&&k===0?.9:.55,"var(--ink)");
-    poly([[x1,y1,z0],[x1,y2,z0],[x1,y2,z1],[x1,y1,z1]],c,com&&k===0?.7:.38,"var(--ink)")}
+    const fr=[[x0,y2,z0],[x1,y2,z0],[x1,y2,z1],[x0,y2,z1]],la=[[x1,y1,z0],[x1,y2,z0],[x1,y2,z1],[x1,y1,z1]];
+    poly(fr,"var(--card)",1);poly(fr,c,com&&k===0?.9:.55,"var(--ink)");poly(la,"var(--card)",1);poly(la,c,com&&k===0?.7:.38,"var(--ink)")}
   poly([[x0,y1,Z],[x1,y1,Z],[x1,y2,Z],[x0,y2,Z]],"var(--card)",1,"var(--ink)");
-  txt([F/2,D+V,0],"vía · frente "+f1(F)+" m","middle",0,1.6);
+  txt([F,D+V,0],"vía · frente "+f1(F)+" m","middle",0,1.5);
   txt([x1,y1,Z],b.p+(b.p===1?" piso":" pisos")+" · "+f1(Z)+" m","start",.6,0);
-  txt([F,D/2,0],"fondo "+f1(D)+" m","start",.8,.4);
+  txt([F,0,0],"fondo "+f1(D)+" m","start",.6,1.3);
   let xa=1e9,xb=-1e9,ya=1e9,yb=-1e9;for(const p of pts){xa=Math.min(xa,p[0]);xb=Math.max(xb,p[0]);ya=Math.min(ya,p[1]);yb=Math.max(yb,p[1])}
   const span=Math.max(xb-xa,yb-ya),fs=span/26,pad=fs*1.5,sw=span/260;
-  const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",[xa-pad,ya-pad,xb-xa+pad*2+fs*7,yb-ya+pad*2+fs*2].map(v=>v.toFixed(2)).join(" "));
+  const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",[xa-pad,ya-pad,xb-xa+pad*2+fs*10,yb-ya+pad*2+fs*2].map(v=>v.toFixed(2)).join(" "));
   svg.setAttribute("role","img");svg.setAttribute("aria-label","Boceto volumétrico del lote con el volumen máximo de "+b.p+" pisos");
   for(const it of items){const e=document.createElementNS(ns,it.t);
     if(it.t==="polygon"){e.setAttribute("points",it.q.map(c=>c[0].toFixed(2)+","+c[1].toFixed(2)).join(" "));e.style.fill=it.fill;e.style.fillOpacity=it.op;e.style.stroke=it.stroke||"none";e.style.strokeWidth=sw;e.style.strokeLinejoin="round";if(it.dash)e.style.strokeDasharray=(sw*5)+" "+(sw*4)}
